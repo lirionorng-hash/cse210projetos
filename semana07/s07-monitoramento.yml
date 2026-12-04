@@ -1,0 +1,23 @@
+name: CSE 210 S07 - Executar Monitoramento de Exercicios
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'semana07/MonitoramentoExercicios/**'
+      - '.github/workflows/s07-monitoramento.yml'
+
+jobs:
+  executar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar codigo do repositorio
+        uses: actions/checkout@v4
+      - name: Configurar .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Compilar
+        run: dotnet build semana07/MonitoramentoExercicios/MonitoramentoExercicios.csproj --configuration Release
+      - name: Executar e mostrar os resultados
+        run: dotnet run --project semana07/MonitoramentoExercicios/MonitoramentoExercicios.csproj --configuration Release --no-build
